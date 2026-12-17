@@ -40,5 +40,31 @@
       </form>
     </div>
   </div>
+ <script>
+  // 1. Agar user pehle hi login kar chuka hai, toh seedha home.html par bhej do
+  if (sessionStorage.getItem("isLoggedIn") === "true") {
+    window.location.href = "home.html";
+  }
+
+  // 2. Form submit hone par login save karo aur home.html kholo
+  const form = document.querySelector("form");
+  if (form) {
+    form.addEventListener("submit", function (event) {
+      event.preventDefault(); // Page ko reload hone se rokega
+      sessionStorage.setItem("isLoggedIn", "true");
+      window.location.href = "home.html"; // Aage ke page par le jayega
+    });
+  } else {
+    // Agar form tag nahi hai, toh button click par home.html kholo
+    const btn = document.querySelector("button, input[type='submit']");
+    if (btn) {
+      btn.addEventListener("click", function (event) {
+        event.preventDefault();
+        sessionStorage.setItem("isLoggedIn", "true");
+        window.location.href = "home.html";
+      });
+    }
+  }
+</script>
  </body>
  </html>
